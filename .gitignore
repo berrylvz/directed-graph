@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+.vite/
+*.tsbuildinfo
+*.log
+.DS_Store
+coverage/
+.env
+.env.local
+.env.*.local
+
+requirements.md
+architecture.md
+plan.md

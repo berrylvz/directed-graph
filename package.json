@@ -1,0 +1,76 @@
+{
+  "name": "directed-graph",
+  "version": "1.0.0",
+  "description": "A desktop application for drawing directed graphs",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "tsc -p tsconfig.node.json && concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build:main": "tsc -p tsconfig.node.json",
+    "build": "npm run build:main && vite build && electron-builder",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc --noEmit",
+    "lint": "eslint src/",
+    "test": "vitest run"
+  },
+  "build": {
+    "appId": "com.directedgraph.app",
+    "productName": "Directed Graph",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*"
+    ],
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.developer-tools",
+      "icon": null,
+      "identity": null
+    },
+    "dmg": {
+      "title": "Directed Graph",
+      "contents": [
+        { "x": 130, "y": 220, "type": "file" },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "win": {
+      "target": ["nsis"],
+      "icon": null
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Development"
+    }
+  },
+  "keywords": [
+    "graph",
+    "diagram",
+    "directed-graph"
+  ],
+  "author": {
+    "name": "Directed Graph Team",
+    "email": "dev@directedgraph.app"
+  },
+  "homepage": "https://github.com/directedgraph/app",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uuid": "^14.0.0",
+    "zustand": "^5.0.13"
+  },
+  "devDependencies": {
+    "electron": "^42.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron-builder": "^26.8.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.11",
+    "vitest": "^4.1.5",
+    "wait-on": "^9.0.5"
+  }
+}
